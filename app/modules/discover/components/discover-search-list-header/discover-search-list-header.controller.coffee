@@ -10,6 +10,8 @@ class DiscoverSearchListHeaderController
     @.$inject = []
 
     constructor: () ->
+
+    $onInit: () ->
         @.like_is_open = @.orderBy.indexOf('-total_fans') == 0
         @.activity_is_open = @.orderBy.indexOf('-total_activity') == 0
 

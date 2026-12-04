@@ -83,6 +83,7 @@ describe "CreateProjectFormCtrl", ->
 
     it "submit project form", () ->
         ctrl = $controller("CreateProjectFormCtrl")
+        ctrl.$onInit()
 
         ctrl.projectForm = {
             name: 'name',
@@ -101,6 +102,7 @@ describe "CreateProjectFormCtrl", ->
         mocks.currentUserService.canCreatePrivateProjects = sinon.stub().returns({valid: true})
 
         ctrl = $controller("CreateProjectFormCtrl")
+        ctrl.$onInit()
 
         ctrl.projectForm = {
             is_private: true
@@ -111,6 +113,7 @@ describe "CreateProjectFormCtrl", ->
         mocks.currentUserService.canCreatePrivateProjects = sinon.stub().returns({valid: false})
 
         ctrl = $controller("CreateProjectFormCtrl")
+        ctrl.$onInit()
 
         ctrl.projectForm = {
             is_private: true
@@ -122,6 +125,7 @@ describe "CreateProjectFormCtrl", ->
         mocks.currentUserService.canCreatePublicProjects = sinon.stub().returns({valid: true})
 
         ctrl = $controller("CreateProjectFormCtrl")
+        ctrl.$onInit()
 
         ctrl.projectForm = {
             is_private: false
@@ -132,6 +136,7 @@ describe "CreateProjectFormCtrl", ->
         mocks.currentUserService.canCreatePublicProjects = sinon.stub().returns({valid: false})
 
         ctrl = $controller("CreateProjectFormCtrl")
+        ctrl.$onInit()
 
         ctrl.projectForm = {
             is_private: false

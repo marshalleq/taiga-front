@@ -16,6 +16,8 @@ class UserTimelineController extends mixOf(taiga.Controller, taiga.PageMixin, ta
     ]
 
     constructor: (@userTimelineService) ->
+
+    $onInit: () ->
         @.timelineList = Immutable.List()
         @.scrollDisabled = false
 

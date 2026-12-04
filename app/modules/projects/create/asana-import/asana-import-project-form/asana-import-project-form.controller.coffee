@@ -12,6 +12,8 @@ class AsanaImportProjectFormController
     ]
 
     constructor: (@currentUserService) ->
+
+    $onInit: () ->
         @.canCreatePublicProjects = @currentUserService.canCreatePublicProjects()
         @.canCreatePrivateProjects = @currentUserService.canCreatePrivateProjects()
 

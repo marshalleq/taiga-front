@@ -12,6 +12,8 @@ class ProfileBarController
     ]
 
     constructor: (@userService) ->
+
+    $onInit: () ->
         @.loadStats()
 
     loadStats: () ->

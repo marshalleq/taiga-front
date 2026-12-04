@@ -46,6 +46,7 @@ describe "UserTimelineController", ->
             user: Immutable.Map({id: 2}),
             next: true
         })
+        myCtrl.$onInit()
 
         expect(myCtrl.timelineList.toJS()).is.an("array")
 
@@ -59,6 +60,7 @@ describe "UserTimelineController", ->
             myCtrl = controller("UserTimeline", $scope, {
                 projectId: 4
             })
+            myCtrl.$onInit()
 
             expect(myCtrl.timeline).to.have.property('next')
 
@@ -72,6 +74,7 @@ describe "UserTimelineController", ->
                 currentUser: true,
                 user: Immutable.Map({id: 2})
             })
+            myCtrl.$onInit()
 
             expect(myCtrl.timeline).to.have.property('next')
 
@@ -84,6 +87,7 @@ describe "UserTimelineController", ->
             myCtrl = controller("UserTimeline", $scope, {
                 user: Immutable.Map({id: 2})
             })
+            myCtrl.$onInit()
 
             expect(myCtrl.timeline).to.have.property('next')
 
@@ -96,6 +100,7 @@ describe "UserTimelineController", ->
             myCtrl = controller("UserTimeline", $scope, {
                 user: Immutable.Map({id: 2})
             })
+            myCtrl.$onInit()
             myCtrl.scrollDisabled = false
 
         it "enable scroll on loadTimeline if there are more pages", (done) ->

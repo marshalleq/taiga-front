@@ -13,6 +13,8 @@ class ProfileContactsController
     ]
 
     constructor: (@userService, @currentUserService) ->
+
+    $onInit: () ->
         @.currentUser = @currentUserService.getUser()
 
         @.isCurrentUser = false

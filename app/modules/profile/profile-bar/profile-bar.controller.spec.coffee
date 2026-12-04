@@ -52,8 +52,20 @@ describe "ProfileBar", ->
         ctrl = $controller("ProfileBar", $scope, {
             user: Immutable.fromJS(id: userId)
         })
+        ctrl.$onInit()
 
         setTimeout ( ->
             expect(ctrl.stats.toJS()).to.be.eql(stats.toJS())
             done()
         )
+
+    it "does not read bound properties before $onInit runs", () ->
+        # Angular only assigns bindToController bindings (like "user") after
+        # the constructor returns, so the constructor itself must not touch
+        # them - this is how the directive is actually linked in the app,
+        # unlike passing "user" as a $controller local above.
+        $scope = $rootScope.$new
+
+        expect( () ->
+            $controller("ProfileBar", $scope, {})
+        ).to.not.throw()

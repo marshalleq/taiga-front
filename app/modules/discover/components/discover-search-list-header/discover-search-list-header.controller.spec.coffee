@@ -28,6 +28,7 @@ describe "DiscoverSearchListHeader", ->
         ctrl = $controller("DiscoverSearchListHeader", scope, {
             orderBy: ''
         })
+        ctrl.$onInit()
 
         ctrl.like_is_open = false
         ctrl.activity_is_open = true
@@ -43,6 +44,7 @@ describe "DiscoverSearchListHeader", ->
         ctrl = $controller("DiscoverSearchListHeader", scope, {
             orderBy: ''
         })
+        ctrl.$onInit()
 
         ctrl.activity_is_open = false
         ctrl.like_is_open = true
@@ -58,6 +60,7 @@ describe "DiscoverSearchListHeader", ->
         ctrl = $controller("DiscoverSearchListHeader", scope, {
             orderBy: ''
         })
+        ctrl.$onInit()
 
         ctrl.onChange = sinon.spy()
 
@@ -69,6 +72,7 @@ describe "DiscoverSearchListHeader", ->
         ctrl = $controller("DiscoverSearchListHeader", scope, {
             orderBy: ''
         })
+        ctrl.$onInit()
 
         ctrl.like_is_open = true
         ctrl.activity_is_open = true
@@ -85,6 +89,7 @@ describe "DiscoverSearchListHeader", ->
         ctrl = $controller("DiscoverSearchListHeader", scope, {
             orderBy: ''
         })
+        ctrl.$onInit()
 
         expect(ctrl.like_is_open).to.be.false
         expect(ctrl.activity_is_open).to.be.false
@@ -93,6 +98,7 @@ describe "DiscoverSearchListHeader", ->
         ctrl = $controller("DiscoverSearchListHeader", scope, {
             orderBy: '-total_fans'
         })
+        ctrl.$onInit()
 
         expect(ctrl.like_is_open).to.be.true
         expect(ctrl.activity_is_open).to.be.false
@@ -101,6 +107,7 @@ describe "DiscoverSearchListHeader", ->
         ctrl = $controller("DiscoverSearchListHeader", scope, {
             orderBy: '-total_activity'
         })
+        ctrl.$onInit()
 
         expect(ctrl.like_is_open).to.be.false
         expect(ctrl.activity_is_open).to.be.true

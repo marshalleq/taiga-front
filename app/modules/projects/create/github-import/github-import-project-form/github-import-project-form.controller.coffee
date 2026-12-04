@@ -12,6 +12,8 @@ class GithubImportProjectFormController
     ]
 
     constructor: (@currentUserService) ->
+
+    $onInit: () ->
         @.canCreatePublicProjects = @currentUserService.canCreatePublicProjects()
         @.canCreatePrivateProjects = @currentUserService.canCreatePrivateProjects()
 
