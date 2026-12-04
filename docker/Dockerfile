@@ -4,12 +4,22 @@
 #
 # Copyright (c) 2021-present Kaleidos INC
 
+FROM node:16.19.1-bullseye AS builder
+WORKDIR /app
+COPY package.json package-lock.json ./
+RUN npm ci
+COPY . .
+RUN npx gulp deploy
+
 FROM nginx:1.23-alpine
 LABEL maintainer="support@taiga.io"
 
 COPY docker/default.conf /etc/nginx/conf.d/default.conf
-COPY docker/conf.json.template /
 COPY docker/config_env_subst.sh /docker-entrypoint.d/30_config_env_subst.sh
+RUN chmod +x /docker-entrypoint.d/30_config_env_subst.sh
+
+COPY --from=builder /app/dist /usr/share/nginx/html
+COPY docker/conf.json.template /usr/share/nginx/html/
 
 RUN set -eux; \
     apk update; \
@@ -17,15 +27,9 @@ RUN set -eux; \
        subversion; \
     apk add \
        bash; \
-    # Install taiga-front core
-    wget https://github.com/taigaio/taiga-front-dist/archive/6.10.3.zip -O source.zip; \
-    unzip source.zip; \
-    mv /taiga-front-dist-6.10.3 /taiga; \
-    mv /conf.json.template taiga/dist/; \
-    chmod +x /docker-entrypoint.d/30_config_env_subst.sh; \
     # Install taiga-front contribs
-    mkdir /taiga/dist/plugins; \
-    cd /taiga/dist/plugins; \
+    mkdir /usr/share/nginx/html/plugins; \
+    cd /usr/share/nginx/html/plugins; \
     # Slack
     wget https://github.com/taigaio/taiga-contrib-slack/archive/6.10.0.zip -O source.zip; \
     unzip -j source.zip "taiga-contrib-slack-6.10.1/front/dist/*" -d slack; \
@@ -40,8 +44,4 @@ RUN set -eux; \
     rm source.zip; \
     cd /; \
     # Remove unused dependencies
-    apk del --no-cache .build-deps; \
-    rm source.zip; \
-    # Ready for nginx
-    mv /taiga/dist/* /usr/share/nginx/html; \
-    rm -rf /taiga
+    apk del --no-cache .build-deps
