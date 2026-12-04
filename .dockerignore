@@ -1,4 +1,5 @@
-*
-!docker/default.conf
-!docker/conf.json.template
-!docker/config_env_subst.sh
+.git
+node_modules
+dist
+tmp
+e2e
