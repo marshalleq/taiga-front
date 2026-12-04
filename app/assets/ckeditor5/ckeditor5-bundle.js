@@ -55012,12 +55012,20 @@ var ClipboardObserver = class extends DomEventObserver {
 function getUrisFromUriList(uriList) {
   return uriList.split(/\r?\n/).map((line) => line.trim()).filter((line) => line && !line.startsWith("#"));
 }
+function __stripHtmlCommentsFully(s) {
+  var prev;
+  do {
+    prev = s;
+    s = s.replace(/<!--[\s\S]*?-->/g, "");
+  } while (s !== prev);
+  return s.replace(/<!--/g, "");
+}
 function normalizeClipboardData(data) {
-  return data.replace(/<span(?: class="Apple-converted-space"|)>(\s+)<\/span>/g, (fullMatch, spaces) => {
+  return __stripHtmlCommentsFully(data.replace(/<span(?: class="Apple-converted-space"|)>(\s+)<\/span>/g, (fullMatch, spaces) => {
     if (spaces.length == 1)
       return " ";
     return spaces;
-  }).replace(/<!--[\s\S]*?-->/g, "").replace(/<!--[\s\S]*?-->/g, "").replace(/<!--/g, "");
+  }));
 }
 var smallPaddingElements = ["figcaption", "li"];
 var listElements = ["ol", "ul"];
