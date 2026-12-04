@@ -20,6 +20,11 @@ class DetailHeaderController
     constructor: (@rootScope, @confirm, @modelTransform, @navUrls, @window) ->
         @.editMode = false
         @.loadingSubject = false
+
+    $onInit: () ->
+        # Bound properties (e.g. @.item) are not available in the constructor
+        # under AngularJS's default preAssignBindingsEnabled(false), only from
+        # $onInit onward.
         @.originalSubject = @.item.subject
         @.objType = {
             'tasks': 'task',
