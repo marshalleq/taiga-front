@@ -62,6 +62,7 @@ describe "ProfileContacts", ->
         ctrl = $controller("ProfileContacts", $scope, {
             user: user
         })
+        ctrl.$onInit()
 
         ctrl.loadContacts().then () ->
             expect(ctrl.contacts).to.be.equal(contacts)
@@ -87,6 +88,7 @@ describe "ProfileContacts", ->
         ctrl = $controller("ProfileContacts", $scope, {
             user: user
         })
+        ctrl.$onInit()
 
         ctrl.loadContacts().then () ->
             expect(ctrl.contacts).to.be.equal(contacts)

@@ -17,6 +17,8 @@ class CreatetProjectFormController
    ]
 
     constructor: (@currentUserService, @projectsService, @projectUrl, @location, @navUrls, @analytics) ->
+
+    $onInit: () ->
         @.errorList = []
         @.projectForm = {
             is_private: false
