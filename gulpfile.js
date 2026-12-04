@@ -624,9 +624,9 @@ gulp.task("copy-extras", function() {
         .pipe(gulp.dest(paths.dist + "/"));
 });
 
-gulp.task("copy-ckeditor-translations", function() {
-    return gulp.src(paths.modules + "taiga-html-editor/packages/ckeditor5-build-classic/build/translations/*")
-        .pipe(gulp.dest(paths.distVersion + "/ckeditor-translations/"));
+gulp.task("copy-ckeditor5", function() {
+    return gulp.src(paths.app + "/assets/ckeditor5/**/*", {base: paths.app + "/assets/ckeditor5"})
+        .pipe(gulp.dest(paths.distVersion + "/assets/ckeditor5/"));
 });
 
 gulp.task("copy-hljs-languages", function() {
@@ -652,7 +652,7 @@ gulp.task("copy", gulp.parallel([
     "copy-svg",
     "copy-theme-svg",
     "copy-extras",
-    "copy-ckeditor-translations",
+    "copy-ckeditor5",
     "copy-hljs-languages"
 ]));
 
@@ -681,7 +681,7 @@ gulp.task("express", function(cb) {
     app.use("/" + version + "/fonts", express.static(__dirname + "/dist/" + version + "/fonts"));
     app.use("/" + version + "/locales", express.static(__dirname + "/dist/" + version + "/locales"));
     app.use("/" + version + "/maps", express.static(__dirname + "/dist/" + version + "/maps"));
-    app.use("/" + version + "/ckeditor-translations", express.static(__dirname + "/dist/" + version + "/ckeditor-translations"));
+    app.use("/" + version + "/assets/ckeditor5", express.static(__dirname + "/dist/" + version + "/assets/ckeditor5"));
     app.use("/" + version + "/highlightjs-languages", express.static(__dirname + "/dist/" + version + "/highlightjs-languages"));
     app.use("/plugins", express.static(__dirname + "/dist/plugins"));
     app.use("/conf.json", express.static(__dirname + "/dist/conf.json"));
