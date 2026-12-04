@@ -11,7 +11,7 @@ RUN npm ci
 COPY . .
 RUN npx gulp deploy
 
-FROM nginx:1.23-alpine
+FROM nginx:stable-alpine
 LABEL maintainer="support@taiga.io"
 
 COPY docker/default.conf /etc/nginx/conf.d/default.conf
@@ -23,6 +23,7 @@ COPY docker/conf.json.template /usr/share/nginx/html/
 
 RUN set -eux; \
     apk update; \
+    apk upgrade --no-cache; \
     apk add --no-cache --virtual .build-deps \
        subversion; \
     apk add \
