@@ -55017,7 +55017,7 @@ function normalizeClipboardData(data) {
     if (spaces.length == 1)
       return " ";
     return spaces;
-  }).replace(/<!--[\s\S]*?-->/g, "");
+  }).replace(/<!--[\s\S]*?-->/g, "").replace(/<!--[\s\S]*?-->/g, "").replace(/<!--/g, "");
 }
 var smallPaddingElements = ["figcaption", "li"];
 var listElements = ["ol", "ul"];
